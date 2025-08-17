@@ -1,0 +1,58 @@
+<!-- 主页面（分类列表） -->
+<view class="container" wx:if="{{!isPlaying}}">
+  <!-- 顶部导航 -->
+  <view class="header">
+    <view class="title">藻井学习视频</view>
+    <view class="subtitle">探索传统建筑的文化与艺术</view>
+  </view>
+  
+  <!-- 分类列表 -->
+  <view class="video-categories">
+    <block wx:for="{{categories}}" wx:key="id">
+      <view class="category-card" bindtap="playVideo" data-index="{{index}}">
+        <!-- 视频封面图 -->
+        <view class="video-cover">
+          <image src="{{item.cover}}" mode="aspectFill"></image>
+          <view class="play-btn">
+            <image src="cloud://cloud1-3g2c8tkgd39c6213.636c-cloud1-3g2c8tkgd39c6213-1370035063/images/sanjiao.png" mode="aspectFit" style="position: relative; left: 5rpx; top: 0rpx"></image>
+          </view>
+        </view>
+        
+        <!-- 视频信息 -->
+        <view class="video-info">
+          <view class="video-title">{{item.title}}</view>
+          <view class="video-desc">{{item.desc}}</view>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>
+
+<!-- 视频播放页 -->
+<view class="video-player-page" wx:if="{{isPlaying}}">
+  <!-- 返回按钮 -->
+  <view class="back-btn" bindtap="backToCategories">
+    <image src="cloud://cloud1-3g2c8tkgd39c6213.636c-cloud1-3g2c8tkgd39c6213-1370035063/images/chahao_2.png" mode="aspectFit"></image>
+  </view>
+  
+  <!-- 视频播放器 -->
+  <video 
+    class="video-player"
+    src="{{currentVideo.url}}"
+    poster="{{currentVideo.cover}}"
+    title="{{currentVideo.title}}"
+    controls
+    initial-time="0"
+    enable-play-gesture
+    show-fullscreen-btn
+    show-play-btn
+    show-center-play-btn
+    object-fit="contain"
+  ></video>
+  
+  <!-- 视频信息 -->
+  <view class="video-detail">
+    <view class="detail-title">{{currentVideo.title}}</view>
+    <view class="detail-desc">{{currentVideo.desc}}</view>
+  </view>
+</view>

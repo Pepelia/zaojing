@@ -1,0 +1,208 @@
+.container {
+  background-color: #f8f5f0;
+  min-height: 100vh;
+  color: #5d4037;
+}
+
+.header {
+  padding: 40rpx 30rpx;
+  background-color: #5d4037;
+  color: white;
+  text-align: center;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.subtitle {
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  padding: 30rpx 30rpx 15rpx;
+}
+
+/* 全景图样式 */
+.panorama-container {
+  width: 90%;
+  margin: 0 auto;
+  border-radius: 15rpx;
+  overflow: hidden;
+  background-color: white;
+  padding: 20rpx;
+  box-shadow: 0 5rpx 15rpx rgba(0,0,0,0.05);
+  position: relative;
+}
+
+.panorama-container image {
+  width: 100%;
+  border-radius: 10rpx;
+}
+
+.zoom-hint {
+  position: absolute;
+  bottom: 25rpx;
+  right: 25rpx;
+  background-color: rgba(0,0,0,0.6);
+  color: white;
+  padding: 8rpx 15rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+}
+
+/* 分层标签样式 */
+.layer-tabs {
+  display: flex;
+  padding: 20rpx 30rpx;
+  gap: 15rpx;
+  overflow-x: auto;
+  margin-top: 20rpx;
+}
+
+.tab {
+  padding: 15rpx 30rpx;
+  background-color: white;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  white-space: nowrap;
+  box-shadow: 0 3rpx 10rpx rgba(0,0,0,0.05);
+}
+
+.tab.active {
+  background-color: #5d4037;
+  color: white;
+}
+
+/* 分层详情样式 */
+.layer-detail {
+  padding: 0 30rpx 30rpx;
+}
+
+.detail-image-container {
+  width: 100%;
+  background-color: white;
+  border-radius: 15rpx;
+  padding: 20rpx;
+  box-shadow: 0 5rpx 15rpx rgba(0,0,0,0.05);
+  margin-bottom: 20rpx;
+  position: relative;
+}
+
+.detail-image-container image {
+  width: 100%;
+  border-radius: 10rpx;
+}
+
+.zoom-icon {
+  position: absolute;
+  right: 30rpx;
+  bottom: 30rpx;
+  width: 50rpx;
+  height: 50rpx;
+
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zoom-icon image {
+  width: 30rpx;
+  height: 30rpx;
+}
+
+/* 文字说明面板 */
+.description-panel {
+  background-color: white;
+  border-radius: 15rpx;
+  padding: 25rpx;
+  box-shadow: 0 5rpx 15rpx rgba(0,0,0,0.05);
+}
+
+.description-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-bottom: 15rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.detail-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #5d4037;
+}
+
+.copy-btn {
+display: flex;
+align-items: center;
+background-color: #f8f5f0;
+color: #5d4037;
+border-radius: 20rpx;
+padding: 8rpx 15rpx;
+font-size: 24rpx;
+height: auto;
+}
+
+.copy-btn image {
+  width: 24rpx;
+  height: 24rpx;
+  margin-right: 8rpx;
+}
+
+.description-content {
+  font-size: 26rpx;
+  color: #795548;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+/* 图片放大弹窗 */
+.image-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: black;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx;
+}
+
+.image-modal image {
+  max-width: 100%;
+  max-height: 90vh;
+}
+
+.image-modal .close-btn {
+  position: absolute;
+  top: 30rpx;
+  right: 30rpx;
+  width: 60rpx;
+  height: 60rpx;
+}
+
+/* 复制成功提示 */
+.toast {
+  position: fixed;
+  bottom: 80rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(0,0,0,0.7);
+  color: white;
+  padding: 15rpx 30rpx;
+  border-radius: 10rpx;
+  font-size: 26rpx;
+  z-index: 2000;
+}

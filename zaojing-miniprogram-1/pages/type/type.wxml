@@ -1,0 +1,53 @@
+<view class="container">
+  <!-- 顶部导航 -->
+  <view class="header">
+    <view class="title">藻井纹样图鉴</view>
+    <view class="subtitle">探索传统纹样的艺术魅力</view>
+  </view>
+  
+  <!-- 纹样展示区 -->
+  <view class="patterns-grid">
+    <block wx:for="{{patterns}}" wx:key="id">
+      <view class="pattern-item" bindtap="viewDetail" data-index="{{index}}">
+        <view class="pattern-image">
+          <image src="{{item.image}}" mode="aspectFill"></image>
+          <view class="overlay" style="position: absolute; left: 360rpx; top: -485rpx"></view>
+          <view class="view-detail">
+            <text>查看详情</text>
+          </view>
+        </view>
+        <view class="pattern-info">
+          <view class="pattern-name">{{item.name}}</view>
+          <view class="pattern-desc">{{item.desc}}</view>
+        </view>
+      </view>
+    </block>
+  </view>
+  
+  <!-- 详情弹窗 -->
+  <view class="detail-modal" wx:if="{{showDetail}}">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">{{currentPattern.name}}</text>
+        <image class="close-btn" src="cloud://cloud1-3g2c8tkgd39c6213.636c-cloud1-3g2c8tkgd39c6213-1370035063/images/chahao.png" bindtap="closeDetail"></image>
+      </view>
+      
+      <view class="modal-body">
+        <view class="detail-image">
+          <image src="{{currentPattern.detailImage}}" mode="aspectFit"></image>
+        </view>
+        
+        <view class="detail-info">
+          <text class="info-title">纹样简介</text>
+          <text class="info-content">{{currentPattern.detail}}</text>
+          
+          <text class="info-title">历史渊源</text>
+          <text class="info-content">{{currentPattern.origin}}</text>
+          
+          <text class="info-title">应用场景</text>
+          <text class="info-content">{{currentPattern.application}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

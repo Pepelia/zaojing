@@ -1,0 +1,116 @@
+<!--pages/community/community.wxml-->
+<view class="container">
+  <!-- 顶部导航 -->
+  <view class="header">
+    <view class="title">藻井文化社区</view>
+  </view>
+  
+  <!-- 发布按钮 -->
+  <button class="publish-btn" bindtap="showPublishModal" style="width: 225rpx; display: flex; box-sizing: border-box; left: 425rpx; top: 1250rpx; position: fixed; height: 80rpx">
+    <image src="cloud://cloud1-3g2c8tkgd39c6213.636c-cloud1-3g2c8tkgd39c6213-1370035063/images/fabu.png" mode="aspectFit"></image>
+    <view class="fabu">发布</view>
+  </button>
+  
+  <!-- 帖子列表 -->
+  <view class="post-list">
+    <block wx:for="{{posts}}" wx:key="id">
+      <view class="post-item">
+        <!-- 用户信息 -->
+        <view class="user-info">
+          <image class="avatar" src="{{item.userAvatar}}" mode="aspectFill"></image>
+          <view class="user-detail">
+            <view class="username">{{item.username}}</view>
+            <view class="post-time">{{item.publishTime}}</view>
+          </view>
+        </view>
+        
+        <!-- 帖子内容 -->
+        <view class="post-content">
+          <text class="content-text">{{item.content}}</text>
+          <view class="post-images" wx:if="{{item.images.length > 0}}">
+            <block wx:for="{{item.images}}" wx:key="index">
+              <image src="{{item}}" mode="aspectFill" bindtap="previewImage" data-img="{{item}}" data-imgs="{{item.images}}"></image>
+            </block>
+          </view>
+        </view>
+        
+        <!-- 互动按钮 -->
+        <view class="post-actions">
+          <view class="action-btn like-btn" bindtap="likePost" data-id="{{item.id}}">
+            <image src="{{item.isLiked ? 'cloud://cloud1-3g2c8tkgd39c6213.636c-cloud1-3g2c8tkgd39c6213-1370035063/images/dz_2.png' : 'cloud://cloud1-3g2c8tkgd39c6213.636c-cloud1-3g2c8tkgd39c6213-1370035063/images/dz_1.png'}}" mode="aspectFit"></image>
+            <text>{{item.likeCount}}</text>
+          </view>
+          <view class="action-btn comment-btn" bindtap="toggleComments" data-id="{{item.id}}">
+            <image src="cloud://cloud1-3g2c8tkgd39c6213.636c-cloud1-3g2c8tkgd39c6213-1370035063/images/plq.png" mode="aspectFit"></image>
+            <text>{{item.commentCount}}</text>
+          </view>
+          <view class="action-btn share-btn" bindtap="sharePost" data-id="{{item.id}}">
+            <image src="cloud://cloud1-3g2c8tkgd39c6213.636c-cloud1-3g2c8tkgd39c6213-1370035063/images/fenxiang_1.png" mode="aspectFit"></image>
+            <text>分享</text>
+          </view>
+        </view>
+        
+        <!-- 评论区 -->
+        <view class="comments-section" wx:if="{{item.showComments}}">
+          <block wx:for="{{item.comments}}" wx:key="cid">
+            <view class="comment-item">
+              <image class="comment-avatar" src="{{item.commentAvatar}}" mode="aspectFill"></image>
+              <view class="comment-content">
+                <view class="comment-header">
+                  <text class="comment-username">{{item.commentUsername}}</text>
+                  <text class="comment-time">{{item.commentTime}}</text>
+                </view>
+                <text class="comment-text">{{item.commentText}}</text>
+              </view>
+            </view>
+          </block>
+          
+          <!-- 评论输入框 -->
+          <view class="comment-input">
+            <input 
+              placeholder="写下你的评论..." 
+              value="{{item.commentInput}}"
+              bindinput="onCommentInput"
+              data-id="{{item.id}}"
+            ></input>
+            <button class="send-comment" bindtap="sendComment" data-id="{{item.id}}">发送</button>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+  
+  <!-- 发布帖子弹窗 -->
+  <view class="publish-modal" wx:if="{{showPublishModal}}">
+    <view class="modal-mask" bindtap="hidePublishModal"></view>
+    <view class="modal-content">
+      <view class="modal-title">发布藻井作品</view>
+      
+      <textarea 
+        class="content-input" 
+        placeholder="分享你的藻井作品或见解..." 
+        value="{{publishContent}}"
+        bindinput="onContentInput"
+      ></textarea>
+      
+      <!-- 图片上传区域 -->
+      <view class="image-upload">
+        <view class="upload-btn" bindtap="chooseImage">
+          <text>添加图片</text>
+        </view>
+        <view class="selected-images">
+          <block wx:for="{{selectedImages}}" wx:key="index">
+            <view class="selected-image">
+              <image src="{{item}}" mode="aspectFill"></image>
+            </view>
+          </block>
+        </view>
+      </view>
+      
+      <view class="modal-buttons">
+        <button class="cancel-btn" bindtap="hidePublishModal">取消</button>
+        <button class="confirm-btn" bindtap="publishPost">发布</button>
+      </view>
+    </view>
+  </view>
+</view>

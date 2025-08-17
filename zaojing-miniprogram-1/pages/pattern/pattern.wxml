@@ -1,0 +1,61 @@
+<view class="container">
+  <!-- 顶部导航 -->
+  <view class="header">
+    <view class="title">藻井结构分层拆解</view>
+    <view class="subtitle">探索传统建筑的精妙构造</view>
+  </view>
+  
+  <!-- 全景图展示 -->
+  <view class="panorama-section">
+    <view class="section-title">藻井全景</view>
+    <view class="panorama-container" bindtap="showEnlargedImage" data-image="{{panoramaImage}}">
+      <image src="{{panoramaImage}}" mode="widthFix"></image>
+      <view class="zoom-hint">点击图片放大查看</view>
+    </view>
+  </view>
+  
+  <!-- 分层标签 -->
+  <view class="layer-tabs">
+    <block wx:for="{{layers}}" wx:key="type">
+      <view 
+        class="tab {{currentLayer === index ? 'active' : ''}}" 
+        bindtap="switchLayer" 
+        data-index="{{index}}">
+        {{item.type}}
+      </view>
+    </block>
+  </view>
+  
+  <!-- 分层详情展示 -->
+  <view class="layer-detail">
+    <view class="detail-image-container" bindtap="showEnlargedImage" data-image="{{currentLayerData.image}}" style="width: 650rpx; height: 650rpx; display: block; box-sizing: border-box; left: 0rpx; top: 0rpx">
+      <image src="{{currentLayerData.image}}" mode="widthFix"></image>
+      <view class="zoom-icon">
+        <view class="zoom-hint" style="width: 200rpx; display: block; box-sizing: border-box; left: -150rpx; top: 5rpx; height: 40rpx; position: absolute">点击图片放大查看</view>
+      </view>
+    </view>
+    
+    <!-- 文字说明面板 -->
+    <view class="description-panel">
+      <view class="description-header">
+        <text class="detail-title">{{currentLayerData.type}}结构说明</text>
+        <button class="copy-btn" bindtap="copyText" style="width: 120rpx; display: flex; box-sizing: border-box; left: 150rpx; position: relative">
+          <image src="cloud://cloud1-3g2c8tkgd39c6213.636c-cloud1-3g2c8tkgd39c6213-1370035063/images/fuzhi.png" mode="aspectFit" ></image>
+          <text>复制</text>
+        </button>
+      </view>
+      
+      <view class="description-content">
+        <text>{{currentLayerData.description}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 图片放大弹窗 -->
+  <view class="image-modal" wx:if="{{showEnlarged}}">
+    <image src="{{enlargedImage}}" mode="widthFix" bindtap="closeEnlargedImage"></image>
+    <view class="close-btn" bindtap="closeEnlargedImage">
+      <image src="cloud://cloud1-3g2c8tkgd39c6213.636c-cloud1-3g2c8tkgd39c6213-1370035063/images/chahao_2.png" mode="aspectFit"></image>
+    </view>
+  </view>
+</view>

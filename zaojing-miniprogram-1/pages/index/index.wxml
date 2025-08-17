@@ -1,0 +1,29 @@
+<view class="container">
+  <swiper class="banner" indicator-dots="{{true}}" autoplay="{{true}}" interval="5000" duration="1000">
+    <block wx:for="{{swiperImages}}" wx:key="index">
+      <swiper-item>
+        <image src="{{item}}" mode="aspectFill"></image>
+      </swiper-item>
+    </block>
+  </swiper>
+  
+  <view class="culture-intro">
+    <text class="intro-title">藻井文化简介</text>
+    <text class="intro-content">藻井，又称绮井、天井、方井、复海、斗八等，是中国建筑中一种顶部装饰手法，将建筑物顶棚向上凹进如井状，四壁饰有藻饰花纹，故而得名。
+</text>
+  </view>
+</view>    
+
+  <view class="menu-grid">
+    <block wx:for="{{menuItems}}" wx:key="index">
+      <view class="menu-item" bindtap="navigateTo" data-url="{{item.url}}">
+        <image src="{{item.icon}}" class="menu-icon"></image>
+        <text class="menu-text">{{item.text}}</text>
+      </view>
+    </block>
+  </view>
+
+  <view class="description">
+      <text>探索中国传统建筑艺术的瑰宝</text>
+  </view>
+  

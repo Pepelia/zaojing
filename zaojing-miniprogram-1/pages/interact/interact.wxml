@@ -1,0 +1,60 @@
+<!--pages/interact/interact.wxml-->
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <view class="title">藻井文化探索</view>
+    <view class="subtitle">开启藻井文化探索之旅吧！</view>
+  </view>
+  
+  <!-- 主要内容区 -->
+  <view class="main-content">
+    <!-- 图片展示区 -->
+    <view class="image-container">
+      <image src="cloud://cloud1-3g2c8tkgd39c6213.636c-cloud1-3g2c8tkgd39c6213-1370035063/images/bushexiandexiangxiang.png" mode="aspectFill"></image>
+    </view>
+    
+    <!-- 卡片容器 -->
+    <view class="card">
+      <!-- 文字内容 -->
+      <text class="card-text"   style="position: relative; top: -25rpx">点击复制按钮，复制链接，让我们制作属于自己的藻井吧！</text>
+      
+      <!-- 复制按钮 -->
+      <button 
+        class="copy-btn" 
+        bindtap="copyLink"
+        hover-class="copy-btn-hover" style="width: 175rpx; display: flex; box-sizing: border-box; left: 225rpx; top: 150rpx; position: absolute">
+        <text class="copy-icon">📋</text>
+        <text class="copy-text">复制</text>
+      </button>
+    </view>
+
+
+    <!-- 按钮区域 -->
+    <view class="buttons-container">
+      <button class="main-button button-1" bindtap="navigateToPattern">
+        <image src="cloud://cloud1-3g2c8tkgd39c6213.636c-cloud1-3g2c8tkgd39c6213-1370035063/images/1.png" mode="aspectFit" style="position: relative; left: -27rpx; top: 0rpx; width: 74rpx; height: 74rpx; display: block; box-sizing: border-box"></image>
+        <text>填色创作</text>
+      </button>  
+      
+      <button class="main-button button-3" bindtap="navigateToQuiz" >
+        <image src="cloud://cloud1-3g2c8tkgd39c6213.636c-cloud1-3g2c8tkgd39c6213-1370035063/images/2.png" mode="aspectFit" style="position: relative; left: -20rpx; top: 0rpx"></image>
+        <text>知识测验</text>
+      </button>
+  
+      <button class="main-button button-2" bindtap="navigateToStructure">
+        <image src="cloud://cloud1-3g2c8tkgd39c6213.636c-cloud1-3g2c8tkgd39c6213-1370035063/images/3.png" mode="aspectFit" style="position: relative; left: -20rpx; top: 0rpx; width: 43rpx; height: 47rpx; display: block; box-sizing: border-box"></image>
+        <text>互动社区</text>
+      </button>   
+    </view>
+    
+    <!-- 底部介绍 -->
+    <view class="description">
+      <text>探索中国传统建筑艺术的瑰宝</text>
+    </view>
+  </view>
+  
+  <!-- 底部导航 -->
+  <view class="footer">
+    <view class="copyright"></view>
+  </view>
+</view>

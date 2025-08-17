@@ -1,0 +1,143 @@
+<!-- pages/caissonQuiz/caissonQuiz.wxml -->
+<view class="container">
+  <!-- 开始页面 -->
+  <view wx:if="{{pageState === 'start'}}" class="start-page">
+    <view class="title-box">
+      <view class="title">藻井知识小测验</view>
+      <view class="subtitle">探索中国传统建筑的瑰宝</view>
+    </view>
+    
+    <view class="intro-card" >
+      <image src="cloud://cloud1-3g2c8tkgd39c6213.636c-cloud1-3g2c8tkgd39c6213-1370035063/images/ceyan.png" class="intro-img" mode="widthFix"></image>
+      <view class="intro-text">
+        藻井是中国传统建筑中位于顶棚的精美装饰，多用于宫殿、寺庙等重要建筑。     本测验包含5道选择题，每题4个选项（A/B/C/D），每题20分，共100分。完成答题后将展示您的成绩及错题解析。
+      </view>
+      <button class="start-btn" bindtap="startQuiz" >开始答题</button>
+    </view>
+  </view>
+
+  <!-- 答题页面 -->
+  <view wx:if="{{pageState === 'quiz'}}" class="quiz-page">
+    <!-- 进度条 -->
+    <view class="progress-container">
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{(currentIndex + 1) * 20}}"></view>
+      </view>
+      <view class="progress-text">第{{currentIndex + 1}}/5题</view>
+    </view>
+
+    <!-- 题目卡片 -->
+    <view class="question-card">
+      <view class="question-number">题目 {{currentIndex + 1}}</view>
+      <view class="question-content">{{currentQuestion.question}}</view>
+      
+      <!-- 选项列表（A/B/C/D） -->
+      <view class="options">
+        <view 
+          wx:for="{{currentQuestion.options}}" 
+          wx:key="index"
+          class="option {{selectedOption === index ? 'selected' : ''}} {{isAnswered ? (index === currentQuestion.correctAnswer ? 'correct' : (index === selectedOption ? 'wrong' : '')) : ''}}"
+          bindtap="selectOption"
+          data-index="{{index}}"
+          wx:if="{{!isAnswered}}">
+          <view class="option-letter">{{String.fromCharCode(65 + index)}}</view>
+          <view class="option-text">{{item}}</view>
+        </view>
+        
+        <!-- 已答题显示正确/错误状态 -->
+        <view 
+          wx:for="{{currentQuestion.options}}" 
+          wx:key="index"
+          class="option {{index === currentQuestion.correctAnswer ? 'correct' : (index === selectedOption ? 'wrong' : '')}}"
+          wx:if="{{isAnswered}}">
+          <view class="option-letter">{{String.fromCharCode(65 + index)}}</view>
+          <view class="option-text">{{item}}</view>
+        </view>
+      </view>
+
+      <!-- 解析（答题后显示） -->
+      <view class="explanation" wx:if="{{isAnswered}}">
+        解析：{{currentQuestion.explanation}}
+      </view>
+    </view>
+
+    <!-- 导航按钮 -->
+    <view class="nav-buttons">
+      <button 
+        class="nav-btn prev-btn" 
+        bindtap="prevQuestion"
+        wx:if="{{currentIndex > 0}}">
+        上一题
+      </button>
+      <button 
+        class="nav-btn next-btn" 
+        bindtap="{{isAnswered ? (currentIndex === 4 ? 'showResult' : 'nextQuestion') : 'submitAnswer'}}"
+        disabled="{{selectedOption === null && !isAnswered}}">
+        {{isAnswered ? (currentIndex === 4 ? '完成答题' : '下一题') : '提交答案'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 结果页面 -->
+  <view wx:if="{{pageState === 'result'}}" class="result-page">
+    <view class="result-card">
+      <view class="score-display">
+        <view class="score-text">您的得分</view>
+        <view class="score-number">{{totalScore}}分</view>
+        <view class="score-desc">{{getScoreDesc()}}</view>
+      </view>
+
+      <view class="stats">
+        <view class="stat-item">总题数：5题</view>
+        <view class="stat-item">答对：{{correctCount}}题</view>
+        <view class="stat-item">答错：{{wrongCount}}题</view>
+      </view>
+
+      <!-- 错题解析 -->
+      <view class="wrong-section" wx:if="{{wrongCount > 0}}">
+        <view class="section-title">错题解析</view>
+        <view class="wrong-list">
+          <view class="wrong-item" wx:for="{{wrongQuestions}}" wx:key="index">
+            <view class="wrong-question">
+              第{{item.index + 1}}题：{{item.question}}
+            </view>
+            <view class="wrong-options">
+              <view 
+                wx:for="{{item.options}}" 
+                wx:key="optIndex"
+                class="wrong-option">
+                <view class="option-marker {{optIndex === item.correctAnswer ? 'correct' : (optIndex === item.userAnswer ? 'wrong' : '')}}">
+                  {{String.fromCharCode(65 + optIndex)}}
+                </view>
+                <view class="option-text">{{item}}</view>
+              </view>
+            </view>
+            <view class="wrong-explanation">
+              解析：{{item.explanation}}
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 全对提示 -->
+      <view class="all-correct" wx:if="{{wrongCount === 0}}">
+        恭喜您全部答对！您对藻井知识掌握得非常出色！
+      </view>
+
+      <button class="share-btn" bindtap="toSharePage">前往分享</button>
+    </view>
+  </view>
+
+  <!-- 分享页面 -->
+  <view wx:if="{{pageState === 'share'}}" class="share-page">
+    <view class="share-card">
+      <view class="share-title">分享您的成绩</view>
+      <view class="share-score">
+        我在藻井知识测验中获得了 {{totalScore}} 分！
+      </view>
+      
+      
+      <button class="restart-btn" bindtap="restartQuiz">重新答题</button>
+    </view>
+  </view>
+</view>

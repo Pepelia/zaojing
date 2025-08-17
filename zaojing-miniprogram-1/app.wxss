@@ -1,0 +1,78 @@
+/* 基础样式 */
+page {
+  background-color: #f8f5f0;
+  font-family: 'Microsoft YaHei', sans-serif;
+  color: #333;
+}
+
+.container {
+  padding: 20rpx;
+  min-height: 100vh;
+}
+
+/* 按钮样式 */
+button {
+  border-radius: 10rpx;
+  padding: 15rpx 30rpx;
+  font-size: 32rpx;
+  margin: 10rpx;
+}
+
+/* 弹窗样式 */
+.detail-modal, .explanation-modal, .image-viewer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background-color: #fff;
+  border-radius: 20rpx;
+  width: 90%;
+  max-height: 90%;
+  overflow: auto;
+}
+
+.modal-header {
+  padding: 30rpx;
+  border-bottom: 1rpx solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-title {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.close-btn {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+/* 图片样式 */
+image {
+  width: 100%;
+  height: 100%;
+}
+
+/* 文本样式 */
+text {
+  line-height: 1.5;
+}
+
+/* 加载动画 */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}    

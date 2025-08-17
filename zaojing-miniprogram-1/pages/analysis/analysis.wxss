@@ -1,0 +1,95 @@
+.main-image {
+  height: 500rpx;
+  margin-bottom: 20rpx;
+  border-radius: 15rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.layer-tabs {
+  display: flex;
+  margin-bottom: 20rpx;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 10rpx 0;
+}
+
+.layer-tab {
+  padding: 15rpx 30rpx;
+  margin-right: 10rpx;
+  background-color: #f0f0f0;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  cursor: pointer;
+}
+
+.layer-tab.active {
+  background-color: #926851;
+  color: #fff;
+  position: relative; 
+  left: 300rpx;
+  top: 0rpx;
+}
+
+.layer-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.layer-images {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15rpx;
+  margin-bottom: 20rpx;
+}
+
+.layer-image {
+  height: 200rpx;
+  border-radius: 10rpx;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.layer-descriptions {
+  background-color: #fff;
+  border-radius: 15rpx;
+  padding: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.description-item {
+  margin-bottom: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.desc-text {
+  font-size: 28rpx;
+  line-height: 1.6;
+  margin-bottom: 10rpx;
+}
+
+.copy-btn {
+  font-size: 24rpx;
+  color: #926851;
+  padding: 5rpx 10rpx;
+  border: 1rpx solid #926851;
+  border-radius: 5rpx;
+}
+
+.image-viewer {
+  z-index: 1000;
+}
+
+.image-viewer image:first-child {
+  max-width: 90%;
+  max-height: 90%;
+}
+
+.close-btn {
+  position: absolute;
+  top: 30rpx;
+  right: 30rpx;
+  width: 40rpx;
+  height: 40rpx;
+}    

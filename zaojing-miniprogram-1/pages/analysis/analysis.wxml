@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="main-image">
+    <image src="cloud://cloud1-3g2c8tkgd39c6213.636c-cloud1-3g2c8tkgd39c6213-1370035063/images/1_zaojing.png" mode="aspectFit"></image>
+  </view>
+  
+  <view class="layer-tabs">
+    <block wx:for="{{layers}}" wx:key="index">
+      <view class="layer-tab {{currentLayer === index ? 'active' : ''}}" bindtap="changeLayer" data-index="{{index}}">
+        {{item.name}}
+      </view>
+    </block>
+  </view>
+  
+  <view class="layer-content">
+    <view class="layer-images">
+      <block wx:for="{{layers[currentLayer].images}}" wx:key="index">
+        <view class="layer-image" bindtap="viewImage" data-url="{{item.url}}">
+          <image src="cloud://cloud1-3g2c8tkgd39c6213.636c-cloud1-3g2c8tkgd39c6213-1370035063/images/1_zaojing.png" mode="aspectFill"></image>
+        </view>
+      </block>
+    </view>
+    
+    <view class="layer-descriptions">
+      <block wx:for="{{layers[currentLayer].images}}" wx:key="index">
+        <view class="description-item">
+          <text class="desc-text">{{item.desc}}</text>
+          <button class="copy-btn" bindtap="copyText" data-text="{{item.desc}}">复制</button>
+        </view>
+      </block>
+    </view>
+  </view>
+  
+  <!-- 图片查看器 -->
+  <view class="image-viewer" wx:if="{{showImageViewer}}">
+    <image src="{{currentImage}}" mode="aspectFit"></image>
+    <image class="close-btn" src="cloud://cloud1-3g2c8tkgd39c6213.636c-cloud1-3g2c8tkgd39c6213-1370035063/images/chahao.png" bindtap="closeImageViewer"></image>
+  </view>
+</view>    

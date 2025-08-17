@@ -1,0 +1,467 @@
+/* pages/caissonQuiz/caissonQuiz.wxss */
+page {
+  background-color: #f9f6f0;
+  font-family: 'PingFang SC', 'Helvetica Neue', sans-serif;
+  padding-bottom: 60rpx;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 开始页面样式 */
+.start-page {
+  width: 100%;
+  max-width: 600rpx;
+  padding: 40rpx 30rpx;
+  box-sizing: border-box;
+}
+
+.title-box {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #800000;
+  margin-bottom: 10rpx;
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.intro-card {
+  height: 850rpx; 
+  display: block; 
+  box-sizing: border-box;
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.intro-img {
+  width: 100%;
+  height: 240rpx;
+  object-fit: cover;
+  border-radius: 10rpx;
+  margin-bottom: 25rpx;
+}
+
+.intro-text {
+  font-size: 26rpx;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 35rpx;
+}
+
+.start-btn {
+  position: relative; 
+  top: 40rpx;
+  width: 100%;
+  height: 100rpx;
+  background-color: #800000;
+  color: #fff;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  line-height: 75rpx;
+}
+
+.start-btn::after {
+  border: none;
+}
+
+/* 答题页面样式 */
+.quiz-page {
+  width: 100%;
+  max-width: 600rpx;
+  padding: 30rpx;
+  box-sizing: border-box;
+}
+
+.progress-container {
+  width: 100%;
+  margin-bottom: 30rpx;
+}
+
+.progress-bar {
+  height: 12rpx;
+  background-color: #e8e8e8;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: #b8860b;
+  transition: width 0.5s ease;
+}
+
+.progress-text {
+  font-size: 24rpx;
+  color: #666;
+  text-align: right;
+  margin-top: 8rpx;
+}
+
+.question-card {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+  margin-bottom: 35rpx;
+}
+
+.question-number {
+  font-size: 26rpx;
+  color: #800000;
+  margin-bottom: 20rpx;
+  font-weight: 500;
+}
+
+.question-content {
+  font-size: 30rpx;
+  color: #333;
+  line-height: 1.5;
+  margin-bottom: 30rpx;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+  margin-bottom: 25rpx;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 28rpx;
+  border-radius: 12rpx;
+  border: 2rpx solid #e8e8e8;
+  background-color: #fff;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.option-letter {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background-color: #f5f5f5;
+  color: #666;
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.option-text {
+  font-size: 28rpx;
+  color: #333;
+  flex-grow: 1;
+}
+
+.option.selected {
+  border-color: #800000;
+  background-color: #fff8f8;
+}
+
+.option.selected .option-letter {
+  background-color: #800000;
+  color: #fff;
+}
+
+.option.correct {
+  border-color: #228b22;
+  background-color: #f0fff0;
+}
+
+.option.correct .option-letter {
+  background-color: #228b22;
+  color: #fff;
+}
+
+.option.wrong {
+  border-color: #cd5c5c;
+  background-color: #fff5f5;
+}
+
+.option.wrong .option-letter {
+  background-color: #cd5c5c;
+  color: #fff;
+}
+
+.explanation {
+  padding: 20rpx 24rpx;
+  background-color: #f9f9f9;
+  border-radius: 10rpx;
+  font-size: 26rpx;
+  color: #555;
+  line-height: 1.5;
+  margin-top: 15rpx;
+}
+
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  gap: 20rpx;
+}
+
+.nav-btn {
+  flex: 1;
+  height: 85rpx;
+  border-radius: 42rpx;
+  font-size: 30rpx;
+  line-height: 60rpx;
+}
+
+.nav-btn::after {
+  border: none;
+}
+
+.prev-btn {
+  background-color: #f5f5f5;
+  color: #666;
+}
+
+.next-btn {
+  background-color: #800000;
+  color: #fff;
+}
+
+.next-btn:disabled {
+  background-color: #ccc;
+  color: #999;
+}
+
+/* 结果页面样式 */
+.result-page {
+  width: 100%;
+  max-width: 600rpx;
+  padding: 30rpx;
+  box-sizing: border-box;
+}
+
+.result-card {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 40rpx 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.score-display {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.score-text {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 15rpx;
+}
+
+.score-number {
+  font-size: 72rpx;
+  font-weight: bold;
+  color: #800000;
+  margin-bottom: 10rpx;
+}
+
+.score-desc {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  padding: 20rpx 0;
+  border-top: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 35rpx;
+}
+
+.stat-item {
+  font-size: 26rpx;
+  color: #666;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 28rpx;
+  color: #800000;
+  font-weight: 500;
+  margin-bottom: 20rpx;
+  padding-bottom: 10rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.wrong-list {
+  margin-bottom: 30rpx;
+}
+
+.wrong-item {
+  margin-bottom: 30rpx;
+  padding-bottom: 30rpx;
+  border-bottom: 1px dashed #f0f0f0;
+}
+
+.wrong-item:last-child {
+  border-bottom: none;
+}
+
+.wrong-question {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 15rpx;
+  font-weight: 500;
+}
+
+.wrong-options {
+  margin-bottom: 15rpx;
+  padding-left: 10rpx;
+}
+
+.wrong-option {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+  font-size: 26rpx;
+}
+
+.option-marker {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  color: #fff;
+  margin-right: 15rpx;
+  flex-shrink: 0;
+}
+
+.option-marker.correct {
+  background-color: #228b22;
+}
+
+.option-marker.wrong {
+  background-color: #cd5c5c;
+}
+
+.wrong-explanation {
+  font-size: 26rpx;
+  color: #555;
+  padding: 15rpx;
+  background-color: #f9f9f9;
+  border-radius: 8rpx;
+  line-height: 1.5;
+}
+
+.all-correct {
+  text-align: center;
+  font-size: 28rpx;
+  color: #666;
+  padding: 30rpx;
+  background-color: #f0fff0;
+  border-radius: 10rpx;
+  margin-bottom: 35rpx;
+  line-height: 1.6;
+}
+
+.share-btn {
+  width: 100%;
+  height: 90rpx;
+  background-color: #800000;
+  color: #fff;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  line-height: 65rpx;
+  margin-top: 15rpx;
+}
+
+.share-btn::after {
+  border: none;
+}
+
+/* 分享页面样式 */
+.share-page {
+  width: 100%;
+  max-width: 600rpx;
+  padding: 30rpx;
+  box-sizing: border-box;
+}
+
+.share-card {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 40rpx 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.share-title {
+  font-size: 36rpx;
+  color: #800000;
+  font-weight: bold;
+  margin-bottom: 30rpx;
+}
+
+.share-score {
+  font-size: 32rpx;
+  color: #333;
+  padding: 25rpx;
+  background-color: #fff8f8;
+  border-radius: 10rpx;
+  margin-bottom: 45rpx;
+}
+
+.share-options {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 50rpx;
+}
+
+.share-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.share-icon {
+  width: 120rpx;
+  height: 120rpx;
+  margin-bottom: 15rpx;
+}
+
+.share-text {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.restart-btn {
+  width: 100%;
+  height: 90rpx;
+  background-color: #f5f5f5;
+  color: #666;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  line-height: 65rpx;
+}
+
+.restart-btn::after {
+  border: none;
+}

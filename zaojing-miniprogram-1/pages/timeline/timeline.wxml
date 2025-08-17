@@ -1,0 +1,39 @@
+<view class="container">
+  <view class="timeline-container">
+    <view class="timeline-line"></view>
+    <block wx:for="{{historyList}}" wx:key="year">
+      <view class="timeline-item {{selectedIndex === index ? 'active' : ''}}" 
+            bindtap="selectYear" 
+            data-index="{{index}}">
+        <view class="year">{{item.year}}</view>
+        <view class="dot"></view>
+        <view class="content">
+          <view class="location" >{{item.location}}</view>
+          <view class="pattern">{{item.pattern}}</view>
+        </view>
+      </view>
+    </block>
+  </view>
+  
+  <!-- 详情弹窗 -->
+  <view class="detail-modal" wx:if="{{isDetailVisible}}" animation="{{modalAnimation}}">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">{{currentDetail.year}} · {{currentDetail.location}}</text>
+        <image class="close-btn" src="cloud://cloud1-3g2c8tkgd39c6213.636c-cloud1-3g2c8tkgd39c6213-1370035063/images/chahao.png" bindtap="closeDetail"></image>
+      </view>
+      
+      <swiper class="detail-images" indicator-dots="{{true}}">
+        <block wx:for="{{currentDetail.images}}" wx:key="index">
+          <swiper-item>
+            <image src="{{item}}" mode="aspectFill"></image>
+          </swiper-item>
+        </block>
+      </swiper>
+      
+      <view class="detail-text">
+        <text>{{currentDetail.description}}</text>
+      </view>
+    </view>
+  </view>
+</view>

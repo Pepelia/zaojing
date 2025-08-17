@@ -1,0 +1,82 @@
+<view class="container">
+  <!-- 标题 -->
+  <view class="title">藻井创作</view>
+  
+  <!-- 藻井模板选择 -->
+  <view class="template-selector">
+    <view class="template-title">选择藻井模板:</view>
+    <view class="template-list">
+      <block wx:for="{{templates}}" wx:key="name">
+        <view 
+          class="template-item {{currentTemplate === item.name ? 'active' : ''}}"
+          bindtap="selectTemplate"
+          data-name="{{item.name}}"
+        >
+          {{item.displayName}}
+        </view>
+      </block>
+    </view>
+  </view>
+  
+  <!-- 画布区域 -->
+  <view class="canvas-container" catchtouchmove="preventScroll">
+    <!-- 底层画布：固定线稿图片 -->
+    <canvas 
+      canvas-id="bgCanvas"
+      class="canvas-bg"
+    ></canvas>
+    
+    <!-- 顶层画布：填色交互 -->
+    <canvas 
+      canvas-id="aljingCanvas"
+      class="canvas-top"
+      bindtouchstart="handleTouchStart"
+      bindtouchmove="handleTouchMove"
+      bindtouchend="handleTouchEnd"
+    ></canvas>
+    
+    <!-- 临时合并画布（隐藏） -->
+    <canvas 
+      canvas-id="tempCanvas"
+      class="hidden-canvas"
+    ></canvas>
+  </view>
+  
+  <!-- 画笔大小选择 -->
+  <view class="brush-selector">
+    <view class="selector-title">画笔大小:</view>
+    <view class="brush-list">
+      <block wx:for="{{brushSizes}}" wx:key="*this">
+        <view 
+          class="brush-item {{currentBrushSize === item ? 'active' : ''}}"
+          bindtap="selectBrushSize"
+          data-size="{{item}}"
+        >
+          <view class="brush-preview" style="width: {{item}}px; height: {{item}}px; background-color: {{selectedColor}}"></view>
+        </view>
+      </block>
+    </view>
+  </view>
+  
+  <!-- 颜色选择器 -->
+  <view class="color-palette">
+    <view class="palette-title">传统色板:</view>
+    <view class="color-list">
+      <block wx:for="{{colors}}" wx:key="value">
+        <view 
+          class="color-item {{selectedColor === item.value ? 'selected' : ''}}"
+          style="background-color: {{item.value}}"
+          bindtap="selectColor"
+          data-color="{{item.value}}"
+        ></view>
+      </block>
+    </view>
+  </view>
+  
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="btn" bindtap="undo">撤销</button>
+    <button class="btn" bindtap="clearCanvas">清除</button>
+    <button class="btn" bindtap="saveImage">保存</button>
+  </view>
+</view>
